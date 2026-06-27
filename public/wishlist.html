@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wishlist | PowerPlay Cricket</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      padding: calc(var(--spacing-xxl) + 50px) 0 var(--spacing-xl);
+      background-color: var(--bg-secondary);
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .wishlist-container {
+      padding: var(--spacing-xl) 0;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .empty-wishlist {
+      text-align: center;
+      padding: var(--spacing-xxl) 0;
+    }
+
+    .empty-wishlist i {
+      font-size: 64px;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="shop.html" class="nav-icon"><i class="fas fa-search"></i></a>
+        <a href="wishlist.html" class="nav-icon active" style="color: var(--accent-primary);"><i class="fas fa-heart"></i></a>
+        <a href="login.html" class="nav-icon"><i class="far fa-user"></i></a>
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 style="font-size: var(--fs-section);">Your <span>Wishlist</span></h1>
+    </div>
+  </header>
+
+  <section class="container wishlist-container">
+    <div id="wishlist-content">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 PowerPlay Cricket. All rights reserved.</p>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-google-pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const container = document.getElementById('wishlist-content');
+      
+      const renderWishlist = () => {
+        if (wishlist.length === 0) {
+          container.innerHTML = `
+            <div class="empty-wishlist animate-fade-up">
+              <i class="far fa-heart"></i>
+              <h2>Your wishlist is empty</h2>
+              <p class="text-secondary" style="margin: 15px 0 30px;">Save your favorite gear for later.</p>
+              <a href="shop.html" class="btn btn-primary">Explore Products</a>
+            </div>
+          `;
+          return;
+        }
+
+        const wishlistProducts = wishlist.map(id => products.find(p => p.id === id)).filter(Boolean);
+        
+        container.innerHTML = `
+          <div class="products-grid">
+            ${wishlistProducts.map(createProductCard).join('')}
+          </div>
+        `;
+      };
+
+      // We need to override the global toggleWishlist slightly to re-render the page
+      // when an item is removed from the wishlist page itself.
+      const originalToggle = window.toggleWishlist;
+      window.toggleWishlist = (productId) => {
+        originalToggle(productId);
+        renderWishlist(); // Re-render to remove it from DOM
+      };
+
+      renderWishlist();
+    });
+  </script>
+</body>
+</html>
+

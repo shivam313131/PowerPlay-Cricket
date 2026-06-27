@@ -1,0 +1,49 @@
+:root {
+  /* Colors */
+  --bg-primary: #0A0A0A;
+  --bg-secondary: #181818;
+  --accent-primary: #00E676;
+  --accent-secondary: #1565C0;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-hover: rgba(255, 255, 255, 0.08);
+  --border-color: rgba(255, 255, 255, 0.1);
+
+  /* Typography */
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  
+  /* Font Sizes */
+  --fs-hero: 60px;
+  --fs-section: 40px;
+  --fs-card: 22px;
+  --fs-body: 16px;
+  --fs-btn: 15px;
+
+  /* Spacing */
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 32px;
+  --spacing-xl: 64px;
+  --spacing-xxl: 128px;
+
+  /* Border Radius */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-hero: 40px;
+    --fs-section: 30px;
+    --fs-card: 18px;
+  }
+}

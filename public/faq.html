@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQs | PowerPlay Cricket</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      padding: calc(var(--spacing-xxl) + 50px) 0 var(--spacing-xl);
+      background-color: var(--bg-secondary);
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .faq-container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: var(--spacing-xl) 0;
+    }
+
+    .faq-item {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      margin-bottom: var(--spacing-md);
+      overflow: hidden;
+    }
+
+    .faq-question {
+      padding: 20px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .faq-answer {
+      padding: 0 20px 20px;
+      color: var(--text-secondary);
+      display: none;
+      line-height: 1.6;
+    }
+
+    .faq-item.active .faq-answer {
+      display: block;
+    }
+    .faq-item.active .faq-question i {
+      transform: rotate(180deg);
+      color: var(--accent-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo"><i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span></a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+      </div>
+      <div class="nav-icons">
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i><span class="cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 style="font-size: var(--fs-section);">Frequently Asked <span>Questions</span></h1>
+    </div>
+  </header>
+
+  <section class="container faq-container">
+    <div class="faq-item animate-fade-up">
+      <div class="faq-question">Do you ship all over India? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes, we ship to all pin codes across India. Standard delivery takes 3-7 business days depending on your location.</div>
+    </div>
+    <div class="faq-item animate-fade-up" style="animation-delay: 0.1s;">
+      <div class="faq-question">Are the products authentic? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">100%. We are authorized dealers for all the brands we carry, including SG, SS, MRF, and Kookaburra.</div>
+    </div>
+    <div class="faq-item animate-fade-up" style="animation-delay: 0.2s;">
+      <div class="faq-question">What is your return policy? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">We offer a 7-day return policy for unused items in their original packaging. Bats that have been knocked-in or oiled cannot be returned.</div>
+    </div>
+    <div class="faq-item animate-fade-up" style="animation-delay: 0.3s;">
+      <div class="faq-question">Do you provide bat knocking services? <i class="fas fa-chevron-down"></i></div>
+      <div class="faq-answer">Yes, we provide machine knocking and oiling services for an additional fee of ₹500 before shipping.</div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><div class="footer-bottom"><p>&copy; 2026 PowerPlay Cricket.</p></div></div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll('.faq-question').forEach(q => {
+      q.addEventListener('click', () => {
+        q.parentElement.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
+

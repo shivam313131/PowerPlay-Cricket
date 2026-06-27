@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | PowerPlay Cricket</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      padding: calc(var(--spacing-xxl) + 50px) 0 var(--spacing-xl);
+      background-color: var(--bg-secondary);
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .contact-container {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: var(--spacing-xxl);
+      padding: var(--spacing-xl) 0;
+    }
+
+    .contact-info {
+      background: var(--card-bg);
+      padding: var(--spacing-xl);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .contact-info h3 {
+      font-size: 24px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .info-item i {
+      font-size: 20px;
+      color: var(--accent-primary);
+      margin-top: 5px;
+    }
+
+    .info-item p {
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--spacing-md);
+    }
+
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 15px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-body);
+      font-size: 16px;
+    }
+
+    .contact-form input:focus, .contact-form textarea:focus {
+      outline: none;
+      border-color: var(--accent-primary);
+    }
+
+    @media (max-width: 768px) {
+      .contact-container {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html" class="active">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="shop.html" class="nav-icon"><i class="fas fa-search"></i></a>
+        <a href="wishlist.html" class="nav-icon"><i class="far fa-heart"></i></a>
+        <a href="login.html" class="nav-icon"><i class="far fa-user"></i></a>
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 style="font-size: var(--fs-section);">Get in <span>Touch</span></h1>
+    </div>
+  </header>
+
+  <section class="container contact-container">
+    <div class="contact-info animate-fade-up">
+      <h3>Contact Details</h3>
+      <div class="info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <div>
+          <strong>Store Address</strong>
+          <p>123 Sports Avenue, Andheri West<br>Mumbai, Maharashtra 400053<br>India</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-phone"></i>
+        <div>
+          <strong>Phone</strong>
+          <p>+91 98765 43210</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-envelope"></i>
+        <div>
+          <strong>Email</strong>
+          <p>support@powerplaycricket.in</p>
+        </div>
+      </div>
+      <div class="info-item">
+        <i class="fas fa-clock"></i>
+        <div>
+          <strong>Working Hours</strong>
+          <p>Mon - Sat: 10:00 AM - 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="animate-fade-up" style="animation-delay: 0.2s;">
+      <h2 style="margin-bottom: var(--spacing-md);">Send us a message</h2>
+      <p class="text-secondary" style="margin-bottom: var(--spacing-lg);">Have a question about a product, bulk order, or sponsorship? Drop us a line.</p>
+      
+      <form class="contact-form" onsubmit="event.preventDefault(); alert('Message sent successfully! We will get back to you soon.'); this.reset();">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md);">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Your Email" required>
+        </div>
+        <input type="text" placeholder="Subject" required>
+        <textarea rows="6" placeholder="Your Message" required></textarea>
+        <button type="submit" class="btn btn-primary" style="align-self: flex-start;">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 PowerPlay Cricket. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

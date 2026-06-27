@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | PowerPlay Cricket</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .page-header {
+      padding: calc(var(--spacing-xxl) + 50px) 0 var(--spacing-xl);
+      background-color: var(--bg-secondary);
+      text-align: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+    
+    .content-section {
+      padding: var(--spacing-xxl) 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xxl);
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 36px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .about-text p {
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-md);
+      font-size: 18px;
+    }
+
+    .about-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html" class="active">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="shop.html" class="nav-icon"><i class="fas fa-search"></i></a>
+        <a href="wishlist.html" class="nav-icon"><i class="far fa-heart"></i></a>
+        <a href="login.html" class="nav-icon"><i class="far fa-user"></i></a>
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <header class="page-header">
+    <div class="container">
+      <h1 style="font-size: var(--fs-section);">Our <span>Story</span></h1>
+    </div>
+  </header>
+
+  <section class="content-section">
+    <div class="container about-grid">
+      <div class="about-text animate-fade-up">
+        <h2>Built for the <span>Passion</span> of the Game</h2>
+        <p>PowerPlay Cricket was founded in 2020 with a single mission: to provide Indian cricketers with world-class equipment without the exorbitant price tags. Whether you are a weekend warrior playing gully cricket or an aspiring professional in a top-tier academy, we believe you deserve the best tools to perform.</p>
+        <p>We source our products directly from top manufacturers in Meerut and Jalandhar, ensuring authenticity, superior quality, and durability.</p>
+        <a href="shop.html" class="btn btn-outline" style="margin-top: 20px;">Explore Our Gear</a>
+      </div>
+      <div class="about-image animate-fade-up" style="animation-delay: 0.2s;">
+        <img src="https://images.unsplash.com/photo-1593341646782-e0b495cff86d?auto=format&fit=crop&q=80&w=1000" alt="Cricket bat and ball">
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 PowerPlay Cricket. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+

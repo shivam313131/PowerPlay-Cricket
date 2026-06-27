@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PowerPlay Cricket | India's Premium Cricket Equipment Store</title>
+  <meta name="description" content="Shop premium cricket equipment. English willow bats, leather balls, and professional gear. Trusted by thousands of cricketers.">
+  
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    /* Home Specific Styles */
+    .hero {
+      height: 100vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(rgba(10, 10, 10, 0.7), rgba(10, 10, 10, 0.9)), 
+                  url('https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&q=80&w=2000') center/cover;
+      animation: zoomInBg 20s infinite alternate linear;
+      z-index: 0;
+    }
+
+    @keyframes zoomInBg {
+      0% { transform: scale(1); }
+      100% { transform: scale(1.1); }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: var(--fs-hero);
+      margin-bottom: var(--spacing-md);
+      color: var(--text-primary);
+    }
+
+    .hero p {
+      font-size: 20px;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-lg);
+      max-width: 600px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--spacing-md);
+    }
+
+    /* Sections */
+    .section {
+      padding: var(--spacing-xxl) 0;
+    }
+    
+    .section-title {
+      font-size: var(--fs-section);
+      text-align: center;
+      margin-bottom: var(--spacing-xl);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+    
+    .section-title span {
+      color: var(--accent-primary);
+    }
+
+    /* Categories Grid */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .category-card {
+      background-color: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl) var(--spacing-md);
+      text-align: center;
+      transition: all var(--transition-normal);
+      border: 1px solid var(--border-color);
+    }
+
+    .category-card:hover {
+      background-color: var(--card-hover);
+      border-color: var(--accent-primary);
+      transform: translateY(-10px);
+    }
+
+    .category-icon {
+      font-size: 48px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .category-name {
+      font-family: var(--font-heading);
+      font-size: 20px;
+    }
+
+    /* Products Grid */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    /* Brands Section */
+    .brands-track {
+      display: flex;
+      gap: var(--spacing-lg);
+      overflow-x: auto;
+      padding-bottom: var(--spacing-md);
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) var(--bg-primary);
+    }
+
+    .brand-card {
+      min-width: 150px;
+      height: 80px;
+      background-color: var(--card-bg);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 20px;
+      border: 1px solid var(--border-color);
+      transition: all var(--transition-fast);
+      color: var(--text-secondary);
+    }
+
+    .brand-card:hover {
+      color: var(--text-primary);
+      border-color: var(--text-primary);
+    }
+
+    /* Special Offers */
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: var(--spacing-lg);
+    }
+
+    .offer-card {
+      background: linear-gradient(45deg, var(--bg-secondary), var(--card-bg));
+      border: 1px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-xl);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,230,118,0.1) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .offer-card h3 {
+      font-size: 28px;
+      margin-bottom: var(--spacing-sm);
+    }
+
+    /* Newsletter */
+    .newsletter-section {
+      background-color: var(--accent-secondary);
+      padding: var(--spacing-xl) 0;
+      text-align: center;
+    }
+
+    .newsletter-form {
+      display: flex;
+      max-width: 500px;
+      margin: var(--spacing-lg) auto 0;
+      gap: 10px;
+    }
+
+    .newsletter-form input {
+      flex-grow: 1;
+      padding: 14px 20px;
+      border-radius: var(--radius-full);
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span>
+      </a>
+      
+      <div class="nav-links">
+        <a href="index.html" class="active">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="nav-icons">
+        <a href="shop.html" class="nav-icon"><i class="fas fa-search"></i></a>
+        <a href="wishlist.html" class="nav-icon"><i class="far fa-heart"></i></a>
+        <a href="login.html" class="nav-icon"><i class="far fa-user"></i></a>
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-bg"></div>
+    <div class="container hero-content animate-fade-up">
+      <h1>Play Like A <span>Champion.</span></h1>
+      <p>India's Premium Cricket Equipment Store. Trusted by thousands of cricketers for professional-grade gear.</p>
+      <div class="hero-buttons">
+        <a href="shop.html" class="btn btn-primary">Shop Now</a>
+        <a href="categories.html" class="btn btn-secondary">Explore Collection</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Categories Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Top <span>Categories</span></h2>
+      <div class="categories-grid" id="home-categories">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="section" style="background-color: var(--bg-secondary);">
+    <div class="container">
+      <h2 class="section-title">Featured <span>Products</span></h2>
+      <div class="products-grid" id="featured-products">
+        <!-- Injected via JS -->
+      </div>
+      <div class="text-center" style="margin-top: var(--spacing-xl);">
+        <a href="shop.html" class="btn btn-outline">View All Products</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="section">
+    <div class="container">
+      <div class="offers-grid">
+        <div class="offer-card animate-fade-up">
+          <h3 class="text-accent">Flat 20% Off</h3>
+          <p>On Complete Cricket Kits</p>
+          <p class="text-secondary" style="font-size:12px; margin-top:8px;">Use code: KITS20</p>
+        </div>
+        <div class="offer-card animate-fade-up" style="animation-delay: 0.2s;">
+          <h3 class="text-accent">Free Shipping</h3>
+          <p>On Orders Above ₹999</p>
+        </div>
+        <div class="offer-card animate-fade-up" style="animation-delay: 0.4s;">
+          <h3 class="text-accent">Combo Deal</h3>
+          <p>Buy Bat + Gloves & Save ₹1,500</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Section -->
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">Top <span>Brands</span></h2>
+      <div class="brands-track" id="brands-track">
+        <!-- Injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter-section">
+    <div class="container">
+      <h2>Join The PowerPlay Club</h2>
+      <p style="margin-top:8px;">Get 10% off your first order and exclusive updates.</p>
+      <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed successfully!');">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="btn btn-primary" style="background-color: var(--bg-primary); color: var(--text-primary);">Subscribe</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo" style="margin-bottom: var(--spacing-md); display: inline-block;">
+            <i class="fas fa-bolt"></i> PowerPlay
+          </a>
+          <p class="text-secondary" style="font-size: 14px;">India's most trusted premium cricket equipment store, providing top-tier gear to aspiring and professional cricketers.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <div class="footer-links">
+            <a href="shop.html">Shop All</a>
+            <a href="categories.html">Categories</a>
+            <a href="about.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <div class="footer-links">
+            <a href="faq.html">FAQs</a>
+            <a href="terms.html">Terms & Conditions</a>
+            <a href="privacy.html">Privacy Policy</a>
+            <a href="terms.html">Shipping Policy</a>
+            <a href="terms.html">Refund Policy</a>
+          </div>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>Contact Us</h4>
+          <p><i class="fas fa-envelope text-accent"></i> support@powerplaycricket.in</p>
+          <p><i class="fas fa-phone text-accent"></i> +91 98765 43210</p>
+          <p><i class="fab fa-whatsapp text-accent"></i> +91 98765 43211</p>
+          <p><i class="fas fa-map-marker-alt text-accent"></i> 123 Sports Avenue, Mumbai, India</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 PowerPlay Cricket. All rights reserved.</p>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+          <i class="fab fa-google-pay"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Render Categories
+      const catsContainer = document.getElementById('home-categories');
+      const topCats = categories.slice(0, 8); // Show top 8
+      catsContainer.innerHTML = topCats.map(cat => `
+        <a href="shop.html?category=${cat.id}" class="category-card animate-fade-up">
+          <div class="category-icon">${cat.icon}</div>
+          <div class="category-name">${cat.name}</div>
+        </a>
+      `).join('');
+
+      // Render Featured Products (Top rated English willow & leather balls)
+      const featuredContainer = document.getElementById('featured-products');
+      const featured = products.filter(p => p.rating >= 4.8).slice(0, 8);
+      featuredContainer.innerHTML = featured.map(createProductCard).join('');
+
+      // Render Brands
+      const brandsContainer = document.getElementById('brands-track');
+      brandsContainer.innerHTML = brands.map(brand => `
+        <div class="brand-card">${brand}</div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>
+

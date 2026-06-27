@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | PowerPlay Cricket</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+  
+  <style>
+    .product-page {
+      padding: calc(var(--spacing-xxl) + 50px) 0 var(--spacing-xl);
+    }
+    
+    .product-details-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-xxl);
+      align-items: start;
+    }
+
+    .product-gallery {
+      position: sticky;
+      top: 100px;
+    }
+
+    .main-image {
+      background-color: #fff;
+      border-radius: var(--radius-lg);
+      padding: var(--spacing-lg);
+      margin-bottom: var(--spacing-md);
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    
+    .main-image img {
+      max-height: 100%;
+      width: auto;
+      transition: transform var(--transition-slow);
+    }
+
+    .main-image:hover img {
+      transform: scale(1.5);
+    }
+
+    .product-info {
+      padding-top: var(--spacing-md);
+    }
+
+    .product-brand {
+      color: var(--accent-primary);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .product-title {
+      font-size: 40px;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: var(--spacing-lg);
+      font-size: 18px;
+    }
+    
+    .product-rating i {
+      color: #f1c40f;
+    }
+
+    .product-price-large {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: baseline;
+      gap: 15px;
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .product-price-large .original {
+      font-size: 20px;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+      font-weight: 400;
+    }
+    
+    .product-price-large .discount {
+      font-size: 16px;
+      background: var(--accent-primary);
+      color: var(--bg-primary);
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      vertical-align: middle;
+    }
+
+    .product-description {
+      color: var(--text-secondary);
+      font-size: 18px;
+      margin-bottom: var(--spacing-xl);
+      line-height: 1.8;
+    }
+
+    .product-meta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+      background: var(--card-bg);
+      padding: var(--spacing-lg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-color);
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      color: var(--text-secondary);
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .specifications-list {
+      list-style: inside disc;
+      color: var(--text-secondary);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .specifications-list li {
+      margin-bottom: 8px;
+    }
+
+    .product-actions {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-xl);
+    }
+
+    .qty-input {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-full);
+      overflow: hidden;
+    }
+
+    .qty-btn {
+      width: 40px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      font-size: 18px;
+    }
+    
+    .qty-btn:hover {
+      background: rgba(255,255,255,0.1);
+    }
+
+    .qty-input input {
+      width: 50px;
+      height: 50px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      text-align: center;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .add-btn {
+      flex-grow: 1;
+      height: 50px;
+    }
+    
+    .wishlist-large-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      transition: all var(--transition-fast);
+    }
+    
+    .wishlist-large-btn:hover, .wishlist-large-btn.active {
+      color: #ff4757;
+      border-color: #ff4757;
+    }
+
+    @media (max-width: 992px) {
+      .product-details-container {
+        grid-template-columns: 1fr;
+      }
+      .product-gallery {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar scrolled">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <i class="fas fa-bolt"></i> PowerPlay <span>Cricket</span>
+      </a>
+      <div class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="shop.html">Shop</a>
+        <a href="categories.html">Categories</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-icons">
+        <a href="wishlist.html" class="nav-icon"><i class="far fa-heart"></i></a>
+        <a href="cart.html" class="nav-icon" style="position:relative;">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count">0</span>
+        </a>
+        <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <section class="product-page">
+    <div class="container" id="product-container">
+      <!-- Injected via JS -->
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <p>&copy; 2026 PowerPlay Cricket. All rights reserved.</p>
+        <div class="payment-icons">
+          <i class="fab fa-cc-visa"></i>
+          <i class="fab fa-cc-mastercard"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/product.js"></script>
+</body>
+</html>
+
